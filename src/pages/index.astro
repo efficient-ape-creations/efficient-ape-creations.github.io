@@ -1,0 +1,207 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import KofiButton from '../components/KofiButton.astro';
+import { SITE } from '../config/site';
+
+const allPlugins = await getCollection('plugins');
+const featuredPlugins = allPlugins
+  .filter((p) => p.data.featured)
+  .sort((a, b) => a.data.title.localeCompare(b.data.title));
+
+const latestPosts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+function formatDate(date: Date): string {
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+---
+
+<BaseLayout title={SITE.name} description={SITE.description}>
+  <!-- Hero Section -->
+  <section class="relative border-b border-slate-800/80">
+    <div class="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24">
+      <div class="max-w-3xl">
+        <!-- Hardware Status Pill -->
+        <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 font-mono text-xs font-medium text-amber-300">
+          <span class="h-1.5 w-1.5 rounded-full bg-amber-400 shadow-[0_0_8px_#f59e0b]"></span>
+          <span>NATIVE RUST VST3 · NO MAX FOR LIVE NEEDED</span>
+        </div>
+
+        <h1 class="text-4xl font-extrabold tracking-tight text-slate-50 sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
+          Lightweight, low-latency VST3 plugins for{' '}
+          <span class="bg-gradient-to-r from-amber-300 via-amber-400 to-cyan-300 bg-clip-text text-transparent">
+            Ableton Live
+          </span>
+        </h1>
+
+        <p class="mt-6 text-lg leading-relaxed text-slate-300 sm:text-xl">
+          Focused audio effects, instruments, and MIDI utilities engineered in Rust on{' '}
+          <span class="font-mono text-slate-100">nih-plug</span>. Built to run fast in every edition of Ableton Live 10.1+ — including Intro and Lite — with complete GPLv3 source code included.
+        </p>
+
+        <!-- Primary CTAs -->
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href="/plugins"
+            class="inline-flex items-center gap-2 rounded-lg bg-amber-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-sm transition hover:bg-amber-400"
+          >
+            <span>Explore Plugins</span>
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+          <a
+            href={SITE.gumroadStoreUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900/80 px-5 py-3 text-sm font-semibold text-slate-100 transition hover:border-cyan-500/50 hover:bg-slate-800 hover:text-cyan-200"
+          >
+            <span>Visit Gumroad Store</span>
+            <span class="font-mono text-xs text-slate-400">↗</span>
+          </a>
+          <KofiButton label="Support on Ko-fi" />
+        </div>
+      </div>
+
+      <!-- Telemetry / Spec Strip -->
+      <div class="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div class="rack-panel rounded-lg p-4">
+          <p class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Format</p>
+          <p class="mt-1 font-mono text-sm font-semibold text-cyan-300">VST3 (Win64 AVX2)</p>
+        </div>
+        <div class="rack-panel rounded-lg p-4">
+          <p class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Live Editions</p>
+          <p class="mt-1 font-mono text-sm font-semibold text-slate-100">10.1+ · Intro / Lite / Std / Suite</p>
+        </div>
+        <div class="rack-panel rounded-lg p-4">
+          <p class="font-mono text-[11px] uppercase tracking-wider text-slate-400">DSP Runtime</p>
+          <p class="mt-1 font-mono text-sm font-semibold text-amber-300">Native Rust · Zero Alloc</p>
+        </div>
+        <div class="rack-panel rounded-lg p-4">
+          <p class="font-mono text-[11px] uppercase tracking-wider text-slate-400">License</p>
+          <p class="mt-1 font-mono text-sm font-semibold text-slate-100">GPLv3 + Full Source</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Plugins Section -->
+  <section class="mx-auto max-w-5xl px-4 py-16 sm:px-6">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-amber-400">
+          Plugin Rack
+        </p>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight text-slate-50 sm:text-3xl">
+          Featured Plugins
+        </h2>
+      </div>
+      <a
+        href="/plugins"
+        class="inline-flex items-center gap-1.5 font-mono text-xs font-medium uppercase tracking-wider text-slate-300 transition hover:text-amber-300"
+      >
+        <span>Full Catalog ({allPlugins.length})</span>
+        <span>→</span>
+      </a>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-2">
+      {featuredPlugins.map((plugin) => <ProductCard plugin={plugin} />)}
+    </div>
+
+    <!-- Free Open-Source NO-Max Template Callout -->
+    <div class="mt-8 rack-panel rounded-xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-5 border-cyan-500/25">
+      <div class="space-y-1.5 max-w-2xl">
+        <div class="flex items-center gap-2">
+          <span class="rounded border border-cyan-500/35 bg-cyan-500/10 px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-cyan-300">
+            Free · Open Source
+          </span>
+          <span class="font-mono text-xs text-slate-400">NO-Max Template</span>
+        </div>
+        <h3 class="text-lg font-bold text-slate-100">
+          Want to build your own Ableton VST3 plugins?
+        </h3>
+        <p class="text-sm leading-relaxed text-slate-400">
+          Every plugin here starts from our free <strong class="text-slate-200">NO-Max</strong> Rust/nih-plug template — complete with blank effect, instrument, and MIDI starters plus automated DSP probe checks.
+        </p>
+      </div>
+      <a
+        href={SITE.githubOrgUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-4 py-2.5 text-sm font-semibold text-cyan-200 transition hover:border-cyan-400 hover:bg-cyan-500/20"
+      >
+        <span>View on GitHub ↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Latest Devlogs Section -->
+  <section class="mx-auto max-w-5xl px-4 pb-8 sm:px-6">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4 border-t border-slate-800/80 pt-14">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-cyan-400">
+          Engineering Notes
+        </p>
+        <h2 class="mt-1 text-2xl font-bold tracking-tight text-slate-50 sm:text-3xl">
+          Latest Devlogs
+        </h2>
+      </div>
+      <a
+        href="/blog"
+        class="inline-flex items-center gap-1.5 font-mono text-xs font-medium uppercase tracking-wider text-slate-300 transition hover:text-amber-300"
+      >
+        <span>All Devlogs</span>
+        <span>→</span>
+      </a>
+    </div>
+
+    <div class="space-y-4">
+      {
+        latestPosts.map((post) => (
+          <article class="rack-panel rack-panel-hover rounded-xl p-6">
+            <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-slate-400">
+              <time datetime={post.data.pubDate.toISOString()}>
+                {formatDate(post.data.pubDate)}
+              </time>
+              <span class="text-slate-700">·</span>
+              <div class="flex flex-wrap gap-1.5">
+                {post.data.tags.map((tag) => (
+                  <span class="rounded bg-slate-900 px-2 py-0.5 text-[11px] text-cyan-300 border border-slate-800">
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <h3 class="mt-3 text-xl font-bold tracking-tight text-slate-50">
+              <a href={`/blog/${post.id}`} class="transition hover:text-amber-300">
+                {post.data.title}
+              </a>
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">
+              {post.data.description}
+            </p>
+            <div class="mt-4">
+              <a
+                href={`/blog/${post.id}`}
+                class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-amber-400 transition hover:text-amber-300"
+              >
+                <span>Read Devlog</span>
+                <span>→</span>
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

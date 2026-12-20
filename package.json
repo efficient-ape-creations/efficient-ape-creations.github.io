@@ -1,0 +1,26 @@
+{
+  "name": "efficient-ape-creations",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lightweight, low-latency VST3 plugins for Ableton Live — Efficient Ape Creations",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "latest",
+    "@astrojs/sitemap": "latest",
+    "@tailwindcss/typography": "latest",
+    "@tailwindcss/vite": "latest",
+    "astro": "latest",
+    "tailwindcss": "latest"
+  },
+  "devDependencies": {
+    "@astrojs/check": "latest",
+    "typescript": "latest"
+  }
+}

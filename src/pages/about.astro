@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import KofiButton from '../components/KofiButton.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title="About"
+  description="About Efficient Ape Creations — building lightweight, low-latency native VST3 plugins for Ableton Live with open GPLv3 source."
+>
+  <section class="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-16">
+    <p class="font-mono text-xs uppercase tracking-widest text-amber-400">
+      Mission &amp; Architecture
+    </p>
+    <h1 class="mt-2 text-3xl font-extrabold tracking-tight text-slate-50 sm:text-4xl">
+      About {SITE.name}
+    </h1>
+
+    <div class="mt-8 space-y-6 text-base leading-relaxed text-slate-300">
+      <p>
+        <strong class="text-slate-100">{SITE.name}</strong> builds focused, lightweight, low-latency VST3 plugins for Ableton Live — designed for musicians who want crisp, reliable DSP tools without bloated installers, cloud accounts, or a Max for Live requirement.
+      </p>
+
+      <p>
+        Most community-built Ableton devices are written in Max for Live, which locks out anyone running Ableton Live Intro or Lite. By compiling native Rust VST3 plugins on <code class="rounded border border-slate-800 bg-slate-900 px-1.5 py-0.5 font-mono text-sm text-amber-300">nih-plug</code>, every tool we ship runs across every edition of Ableton Live from 10.1 onward.
+      </p>
+
+      <div class="rack-panel rounded-xl p-6 space-y-4">
+        <h2 class="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-400">
+          How We Build &amp; Distribute
+        </h2>
+        <ul class="space-y-3 text-sm text-slate-300">
+          <li class="flex items-start gap-3">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400"></span>
+            <span>
+              <strong class="text-slate-100">Free Open-Source Template (NO-Max):</strong> Our Rust VST3 starter template — covering audio effects, instruments, and MIDI effects — is free and public on GitHub.
+            </span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400"></span>
+            <span>
+              <strong class="text-slate-100">GPLv3 With Complete Source Included:</strong> Every paid plugin download on Gumroad includes the tested Windows 64-bit <code class="font-mono text-xs text-amber-300">.vst3</code>, installer script, manual, license audit, and full buildable source code.
+            </span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400"></span>
+            <span>
+              <strong class="text-slate-100">Measured &amp; Honest Compatibility:</strong> {SITE.compatibilityFull}
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Links Grid -->
+    <div class="mt-10 grid gap-4 sm:grid-cols-3">
+      <a
+        href={SITE.githubOrgUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rack-panel rack-panel-hover rounded-xl p-5 block"
+      >
+        <p class="font-mono text-xs uppercase tracking-wider text-slate-400">Code &amp; Template</p>
+        <p class="mt-1.5 text-base font-bold text-slate-100">GitHub ↗</p>
+        <p class="mt-1 text-xs text-slate-400">efficient-ape-creations</p>
+      </a>
+
+      <a
+        href={SITE.gumroadStoreUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rack-panel rack-panel-hover rounded-xl p-5 block"
+      >
+        <p class="font-mono text-xs uppercase tracking-wider text-slate-400">Plugin Releases</p>
+        <p class="mt-1.5 text-base font-bold text-amber-300">Gumroad Store ↗</p>
+        <p class="mt-1 text-xs text-slate-400">Builds, installers &amp; updates</p>
+      </a>
+
+      <a
+        href={SITE.kofiUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rack-panel rack-panel-hover rounded-xl p-5 block"
+      >
+        <p class="font-mono text-xs uppercase tracking-wider text-slate-400">Tips &amp; Support</p>
+        <p class="mt-1.5 text-base font-bold text-cyan-300">Ko-fi Page ↗</p>
+        <p class="mt-1 text-xs text-slate-400">Support ongoing DSP work</p>
+      </a>
+    </div>
+
+    <div class="mt-10">
+      <KofiButton variant="banner" />
+    </div>
+  </section>
+</BaseLayout>

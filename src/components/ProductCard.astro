@@ -1,0 +1,145 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { isIndividualGumroadProduct } from '../config/site';
+
+interface Props {
+  plugin: CollectionEntry<'plugins'>;
+}
+
+const { plugin } = Astro.props;
+const {
+  title,
+  tagline,
+  status,
+  price,
+  format,
+  gumroadUrl,
+  features,
+  version,
+  category,
+  latency,
+} = plugin.data;
+
+const isComingSoon = status === 'coming-soon';
+const useGumroadOverlay = !isComingSoon && isIndividualGumroadProduct(gumroadUrl);
+const slug = plugin.id;
+const previewFeatures = features.slice(0, 3);
+---
+
+<article class="rack-panel rack-panel-hover group flex flex-col rounded-xl p-6">
+  <!-- Top Rack Bar: Status LED + Category / Version -->
+  <div class="mb-4 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2">
+      {
+        isComingSoon ? (
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-500/35 bg-amber-500/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-300">
+            <span class="h-1.5 w-1.5 rounded-full bg-amber-400 shadow-[0_0_8px_#f59e0b]" />
+            Coming Soon
+          </span>
+        ) : (
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+            Available
+          </span>
+        )
+      }
+      {
+        category && (
+          <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+            {category}
+          </span>
+        )
+      }
+    </div>
+    <span class="font-mono text-sm font-semibold text-slate-100">
+      {price}
+    </span>
+  </div>
+
+  <!-- Title & Tagline -->
+  <div class="mb-4">
+    <h3 class="text-xl font-bold tracking-tight text-slate-50 transition group-hover:text-amber-300">
+      <a href={`/plugins/${slug}`} class="focus:outline-none">
+        {title}
+      </a>
+    </h3>
+    <p class="mt-2 text-sm leading-relaxed text-slate-400">
+      {tagline}
+    </p>
+  </div>
+
+  <!-- Compact Hardware Spec Strip -->
+  <div class="mb-5 flex flex-wrap items-center gap-2 border-y border-slate-800/80 py-3 font-mono text-[11px] text-slate-300">
+    <span class="rounded bg-slate-900/90 px-2 py-0.5 border border-slate-800 text-cyan-300">
+      {format}
+    </span>
+    {
+      latency && (
+        <span class="rounded bg-slate-900/90 px-2 py-0.5 border border-slate-800 text-slate-300">
+          {latency}
+        </span>
+      )
+    }
+    {
+      version && (
+        <span class="rounded bg-slate-900/90 px-2 py-0.5 border border-slate-800 text-slate-400">
+          {version}
+        </span>
+      )
+    }
+  </div>
+
+  <!-- Key Features -->
+  <ul class="mb-6 flex-1 space-y-2 text-sm text-slate-300">
+    {
+      previewFeatures.map((feat) => (
+        <li class="flex items-start gap-2.5">
+          <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400/80" />
+          <span>{feat}</span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <!-- Action Row -->
+  <div class="mt-auto flex flex-wrap items-center gap-2.5 pt-2">
+    <a
+      href={`/plugins/${slug}`}
+      class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/80 px-3.5 py-2.5 text-sm font-medium text-slate-200 transition hover:border-slate-500 hover:bg-slate-800 hover:text-white"
+    >
+      <span>Specs &amp; Demo</span>
+      <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h14" />
+        <path d="m12 5 7 7-7 7" />
+      </svg>
+    </a>
+
+    {
+      isComingSoon ? (
+        <a
+          href={gumroadUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-amber-500/40 bg-amber-500/12 px-3.5 py-2.5 text-sm font-semibold text-amber-300 transition hover:border-amber-400 hover:bg-amber-500/20 hover:text-amber-200"
+        >
+          <span>Follow Store</span>
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+            <polyline points="15 3 21 3 21 9" />
+            <line x1="10" y1="14" x2="21" y2="3" />
+          </svg>
+        </a>
+      ) : (
+        <a
+          href={gumroadUrl}
+          data-gumroad-overlay-checkout={useGumroadOverlay ? 'true' : undefined}
+          target={useGumroadOverlay ? undefined : '_blank'}
+          rel={useGumroadOverlay ? undefined : 'noopener noreferrer'}
+          class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-amber-500 px-3.5 py-2.5 text-sm font-semibold text-slate-950 shadow-sm transition hover:bg-amber-400"
+        >
+          <span>Buy · {price}</span>
+        </a>
+      )
+    }
+  </div>
+</article>

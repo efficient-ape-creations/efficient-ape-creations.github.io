@@ -1,0 +1,65 @@
+---
+title: "Why I'm Building Lightweight Native VST3 Tools for Ableton Live (No Max for Live Required)"
+pubDate: 2026-12-20
+description: "Introducing Efficient Ape Creations, our open-source NO-Max Rust VST3 template, and why native plugins matter for musicians on Ableton Live Intro, Lite, and Standard."
+tags: ["devlog", "vst3", "rust", "ableton-live", "dsp"]
+draft: false
+---
+
+import AudioABPlayer from '../../components/AudioABPlayer.astro';
+
+Most custom utility devices built for Ableton Live share one major catch: they are **Max for Live** devices.
+
+Max for Live is a fantastic environment, but it requires Ableton Live Suite (or paying extra for the Max for Live add-on in Standard). If you produce on **Ableton Live Intro** or **Live Lite** — or if you simply want a tiny, rock-solid plugin that loads instantly without spinning up the Max runtime — those custom tools are out of reach.
+
+Yet **every edition of Ableton Live since 10.1 — including Intro and Lite — loads standard VST3 plugins.**
+
+That is why I started **Efficient Ape Creations**.
+
+## The Philosophy: Lean Native DSP, Transparent Source
+
+Every plugin coming out of Efficient Ape Creations is built around four practical rules:
+
+1. **Native Rust VST3 performance:** Built on `nih-plug` with strict real-time audio-thread rules — no heap allocations, no mutex locks, and deterministic behavior regardless of your buffer size.
+2. **Works across all Live 10.1+ editions:** Because these are standard 64-bit Windows VST3 plugins (targeting AVX2-capable CPUs from ~2013 onward), Intro and Lite users get the exact same experience as Suite users.
+3. **Measurable before shippable:** Before a plugin ever hits the store, its core DSP is verified offline with automated probe runs measuring levels, pitch accuracy, latency, tails, NaN resilience, and stuck-note prevention — then tested directly inside Ableton Live.
+4. **GPLv3 with full source included:** Every paid download ships with the compiled `.vst3`, a one-click installer, a musician-friendly manual, **and** the complete Rust source code that built it. You pay for a finished, tested build and updates — never for a black box.
+
+## Open-Source Foundation: NO-Max
+
+Alongside the finished plugins sold on Gumroad, I am open-sourcing the starting template behind them: **NO-Max** — a free Rust/nih-plug template with three blank starting points (`effect`, `instrument`, and `midi`), automated verification checks, and an offline DSP probe so anyone (with or without an AI coding assistant) can build their own Ableton VST3 plugins.
+
+Here is a simplified look at the zero-allocation audio-thread processing pattern we enforce across every plugin core:
+
+```rust
+/// Process a stereo buffer in-place without allocating on the audio thread.
+pub fn process_block(left: &mut [f32], right: &mut [f32], gain_linear: f32) {
+    debug_assert_eq!(left.len(), right.len());
+
+    for (l, r) in left.iter_mut().zip(right.iter_mut()) {
+        *l *= gain_linear;
+        *r *= gain_linear;
+    }
+}
+```
+
+Keeping the DSP core completely separate from the VST3 wrapper means we can unit-test edge cases (like abrupt sample-rate changes, buffer splits, and parameter jumps) in milliseconds from the command line before ever opening a DAW.
+
+## Interactive Dry / Wet A/B Preview
+
+Every upcoming plugin page and devlog will include a zero-dependency **Dry / Wet A/B player** so you can hear exact before-and-after captures right in your browser without clicking through YouTube ads.
+
+Until our first `.wav` / `.mp3` stems are recorded from Live, the player below runs a lightweight Web Audio API demo synth so you can test the synchronized DRY / WET switch immediately:
+
+<AudioABPlayer
+  title="Browser DSP Preview · Dry vs. Wet Switch"
+  caption="Interactive placeholder tone powered by Web Audio API. Real Ableton Live audio captures will drop in here as each plugin reaches release."
+/>
+
+## What's Coming Next
+
+- **NO-Max Public Template:** Publishing the clean Rust VST3 starter repo (blank effect, instrument, and MIDI plugin) on [GitHub](https://github.com/efficient-ape-creations).
+- **Audio to MIDI:** Wrapping up our first real-time utility plugin, complete with manual, license audit, and real audio demos.
+- **Storefront Launch:** Populating the [Gumroad store](https://efficientapecreations.gumroad.com/) and posting full DSP deep-dives right here on the devlog.
+
+If you want to follow along or grab early releases when they drop, follow the Gumroad page or star the upcoming repos on GitHub.

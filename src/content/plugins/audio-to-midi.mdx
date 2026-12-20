@@ -1,0 +1,38 @@
+---
+title: "Audio to MIDI"
+tagline: "Real-time, low-latency monophonic audio-to-MIDI converter built natively in Rust for Ableton Live — no Max for Live required."
+status: "coming-soon"
+price: "TBA"
+format: "VST3 (Windows 64-bit, AVX2)"
+gumroadUrl: "https://efficientapecreations.gumroad.com/"
+kofiUrl: "https://ko-fi.com/efficientapecreations"
+features:
+  - "Zero-allocation real-time pitch tracking engineered for live vocals, guitar, and bass"
+  - "Sample-accurate MIDI note-on, velocity estimation, and clean note-off gating"
+  - "Runs in every edition of Ableton Live 10.1+ including Intro and Lite"
+  - "Zero Max for Live overhead — compiled native Rust VST3 built on nih-plug"
+  - "GPLv3 license with complete buildable source code included in every download"
+featured: true
+version: "v0.1.0-pre"
+category: "Audio → MIDI"
+latency: "Ultra-Low Latency"
+license: "GPLv3 (source included)"
+---
+
+## Overview
+
+**Audio to MIDI** listens to any monophonic audio track in Ableton Live and outputs live, playable MIDI notes directly into your synths, samplers, or external gear — without needing Ableton Live Suite or Max for Live.
+
+Instead of waiting for offline clip conversion, Audio to MIDI tracks pitch and onset energy in real time on the audio thread so you can hum a bassline, pluck a muted guitar riff, or double a vocal hook with a synth live in session view.
+
+## Signal Path & Design Goals
+
+- **Deterministic Audio Thread:** Zero heap allocations, zero locks, and bounded CPU usage per buffer across every Ableton buffer size.
+- **No Hanging Notes:** Automated stress-tested state resets and parameter automation handling so transport stops or rapid threshold moves never leave stuck MIDI notes.
+- **Clean Integration:** Drop it on an audio track, route MIDI From that track into any instrument track in Ableton Live, and dial in onset sensitivity and pitch hysteresis.
+
+## What's Included at Launch
+
+1. Ready-to-install 64-bit Windows `.vst3` bundle plus one-click installer script (`install.cmd`).
+2. Plain-English musician's manual (`README.txt`) with Ableton Live routing steps.
+3. Complete Rust source code, `LICENSE` (GPLv3), and `THIRD_PARTY.md` dependency audit.

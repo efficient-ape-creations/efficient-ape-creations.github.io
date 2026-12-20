@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://efficient-ape-creations.github.io/sitemap-index.xml
