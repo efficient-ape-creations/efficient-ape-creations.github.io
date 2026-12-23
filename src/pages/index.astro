@@ -59,7 +59,8 @@ function formatDate(date: Date): string {
               <path d="m12 5 7 7-7 7" />
             </svg>
           </a>
-          <a
+          {SITE.storeOpen && (
+<a
             href={SITE.gumroadStoreUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -68,6 +69,7 @@ function formatDate(date: Date): string {
             <span>Visit Gumroad Store</span>
             <span class="font-mono text-xs text-slate-400">↗</span>
           </a>
+)}
           <KofiButton label="Support on Ko-fi" />
         </div>
       </div>
@@ -131,11 +133,11 @@ function formatDate(date: Date): string {
           Want to build your own Ableton VST3 plugins?
         </h3>
         <p class="text-sm leading-relaxed text-slate-400">
-          Every plugin here starts from our free <strong class="text-slate-200">NO-Max</strong> Rust/nih-plug template — complete with blank effect, instrument, and MIDI starters plus automated DSP probe checks.
+          <strong class="text-slate-200">NO-Max</strong>: Ableton Live plugins you build with AI. A free Rust/nih-plug template with blank effect, instrument and MIDI starters, a guide for your AI assistant, and automated checks. Every plugin here is built this way.
         </p>
       </div>
       <a
-        href={SITE.githubOrgUrl}
+        href={SITE.noMaxRepoUrl}
         target="_blank"
         rel="noopener noreferrer"
         class="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-4 py-2.5 text-sm font-semibold text-cyan-200 transition hover:border-cyan-400 hover:bg-cyan-500/20"

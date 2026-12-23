@@ -6,6 +6,9 @@ export const SITE = {
     'Lightweight, low-latency native VST3 audio effects, instruments, and MIDI tools for Ableton Live — no Max for Live required. Built in Rust with full GPLv3 source included.',
   githubOrgUrl: 'https://github.com/efficient-ape-creations',
   noMaxRepoUrl: 'https://github.com/efficient-ape-creations/no-max',
+  // Set to true once the Gumroad store exists at gumroadStoreUrl. While false,
+  // every store link is hidden, so visitors never reach a dead page.
+  storeOpen: false,
   gumroadStoreUrl: 'https://efficientapecreations.gumroad.com/',
   kofiUrl: 'https://ko-fi.com/efficientapecreations',
   compatibilityShort:

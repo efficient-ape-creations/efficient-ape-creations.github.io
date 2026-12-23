@@ -25,6 +25,10 @@ import { SITE } from '../config/site';
         Most community-built Ableton devices are written in Max for Live, which locks out anyone running Ableton Live Intro or Lite. By compiling native Rust VST3 plugins on <code class="rounded border border-slate-800 bg-slate-900 px-1.5 py-0.5 font-mono text-sm text-amber-300">nih-plug</code>, every tool we ship runs across every edition of Ableton Live from 10.1 onward.
       </p>
 
+      <p>
+        <strong class="text-slate-100">Made with AI, openly.</strong> These plugins are built with AI coding assistants. A person directs the design, listens to the results and tests every plugin in Ableton Live before it goes on sale. The free <strong class="text-slate-100">NO-Max</strong> template exists so you can work the same way.
+      </p>
+
       <div class="rack-panel rounded-xl p-6 space-y-4">
         <h2 class="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-400">
           How We Build &amp; Distribute
@@ -33,13 +37,13 @@ import { SITE } from '../config/site';
           <li class="flex items-start gap-3">
             <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400"></span>
             <span>
-              <strong class="text-slate-100">Free Open-Source Template (NO-Max):</strong> Our Rust VST3 starter template — covering audio effects, instruments, and MIDI effects — is free and public on GitHub.
+              <strong class="text-slate-100">Free Open-Source Template (NO-Max):</strong> Ableton Live plugins you build with AI. Our Rust VST3 starter template covers audio effects, instruments and MIDI effects, with a guide for your AI assistant. It's free and public on GitHub.
             </span>
           </li>
           <li class="flex items-start gap-3">
             <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400"></span>
             <span>
-              <strong class="text-slate-100">GPLv3 With Complete Source Included:</strong> Every paid plugin download on Gumroad includes the tested Windows 64-bit <code class="font-mono text-xs text-amber-300">.vst3</code>, installer script, manual, license audit, and full buildable source code.
+              <strong class="text-slate-100">GPLv3 With Complete Source Included:</strong> Every paid plugin download will include the tested Windows 64-bit <code class="font-mono text-xs text-amber-300">.vst3</code>, installer script, manual, license audit, and full buildable source code.
             </span>
           </li>
           <li class="flex items-start gap-3">
@@ -65,7 +69,8 @@ import { SITE } from '../config/site';
         <p class="mt-1 text-xs text-slate-400">efficient-ape-creations</p>
       </a>
 
-      <a
+      {SITE.storeOpen && (
+<a
         href={SITE.gumroadStoreUrl}
         target="_blank"
         rel="noopener noreferrer"
@@ -75,6 +80,7 @@ import { SITE } from '../config/site';
         <p class="mt-1.5 text-base font-bold text-amber-300">Gumroad Store ↗</p>
         <p class="mt-1 text-xs text-slate-400">Builds, installers &amp; updates</p>
       </a>
+)}
 
       <a
         href={SITE.kofiUrl}

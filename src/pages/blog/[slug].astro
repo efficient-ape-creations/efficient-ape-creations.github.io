@@ -82,7 +82,7 @@ const readMinutes = Math.max(1, Math.round(wordCount / 220));
             Explore the plugins &amp; free NO-Max template
           </p>
           <p class="mt-0.5 text-xs text-slate-400">
-            Follow releases on Gumroad or check the open-source template on GitHub.
+            See what's in the works, or try the open-source template on GitHub.
           </p>
         </div>
         <div class="flex flex-wrap gap-2.5">
@@ -92,7 +92,8 @@ const readMinutes = Math.max(1, Math.round(wordCount / 220));
           >
             View Plugins
           </a>
-          <a
+          {SITE.storeOpen && (
+<a
             href={SITE.gumroadStoreUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -100,6 +101,7 @@ const readMinutes = Math.max(1, Math.round(wordCount / 220));
           >
             Gumroad Store ↗
           </a>
+)}
         </div>
       </div>
 

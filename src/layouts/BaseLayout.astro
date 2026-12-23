@@ -57,7 +57,7 @@ function isActive(href: string): boolean {
     />
 
     <!-- Gumroad Overlay Checkout Script -->
-    <script is:inline src="https://gumroad.com/js/gumroad.js" defer></script>
+    {SITE.storeOpen && <script is:inline src="https://gumroad.com/js/gumroad.js" defer></script>}
   </head>
 
   <body class="flex min-h-screen flex-col font-sans text-slate-200 antialiased">
@@ -105,7 +105,8 @@ function isActive(href: string): boolean {
 
         <!-- Right Utility Actions -->
         <div class="hidden md:flex items-center gap-2.5">
-          <a
+          {SITE.storeOpen && (
+<a
             href={SITE.gumroadStoreUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -113,6 +114,7 @@ function isActive(href: string): boolean {
           >
             Gumroad
           </a>
+)}
           <KofiButton variant="compact" label="Ko-fi" />
         </div>
 
@@ -151,7 +153,8 @@ function isActive(href: string): boolean {
             ))
           }
           <div class="mt-2 flex items-center gap-2 border-t border-slate-800 pt-3">
-            <a
+            {SITE.storeOpen && (
+<a
               href={SITE.gumroadStoreUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -159,6 +162,7 @@ function isActive(href: string): boolean {
             >
               Gumroad Store
             </a>
+)}
             <KofiButton variant="compact" label="Ko-fi" class="flex-1 justify-center py-2" />
           </div>
         </nav>
@@ -205,9 +209,11 @@ function isActive(href: string): boolean {
             </p>
             <ul class="space-y-2 text-sm text-slate-300">
               <li>
-                <a href={SITE.gumroadStoreUrl} target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 transition">
+                {SITE.storeOpen && (
+<a href={SITE.gumroadStoreUrl} target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 transition">
                   Gumroad Storefront ↗
                 </a>
+)}
               </li>
               <li>
                 <a href={SITE.githubOrgUrl} target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 transition">

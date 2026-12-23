@@ -1,7 +1,7 @@
 ---
 title: "Why I'm Building Lightweight Native VST3 Tools for Ableton Live (No Max for Live Required)"
 pubDate: 2026-12-20
-description: "Introducing Efficient Ape Creations, our open-source NO-Max Rust VST3 template, and why native plugins matter for musicians on Ableton Live Intro, Lite, and Standard."
+description: "Introducing Efficient Ape Creations, our open-source NO-Max template for building Rust VST3 plugins with AI, and why native plugins matter for musicians on Ableton Live Intro, Lite, and Standard."
 tags: ["devlog", "vst3", "rust", "ableton-live", "dsp"]
 draft: false
 ---
@@ -22,32 +22,34 @@ Every plugin coming out of Efficient Ape Creations is built around four practica
 
 1. **Native Rust VST3 performance:** Built on `nih-plug` with strict real-time audio-thread rules — no heap allocations, no mutex locks, and deterministic behavior regardless of your buffer size.
 2. **Works across all Live 10.1+ editions:** Because these are standard 64-bit Windows VST3 plugins (targeting AVX2-capable CPUs from ~2013 onward), Intro and Lite users get the exact same experience as Suite users.
-3. **Measurable before shippable:** Before a plugin ever hits the store, its core DSP is verified offline with automated probe runs measuring levels, pitch accuracy, latency, tails, NaN resilience, and stuck-note prevention — then tested directly inside Ableton Live.
+3. **Measurable before shippable:** Before a plugin ever hits the store, its core DSP is verified offline with automated probe runs measuring levels, pitch accuracy, latency, tails, NaN resilience, and stuck-note prevention. Then a person tries it in Ableton Live. Nothing goes on sale until both have happened, and each product page says what has and hasn't been tested.
 4. **GPLv3 with full source included:** Every paid download ships with the compiled `.vst3`, a one-click installer, a musician-friendly manual, **and** the complete Rust source code that built it. You pay for a finished, tested build and updates — never for a black box.
 
 ## Open-Source Foundation: NO-Max
 
-Alongside the finished plugins sold on Gumroad, I am open-sourcing the starting template behind them: **NO-Max** — a free Rust/nih-plug template with three blank starting points (`effect`, `instrument`, and `midi`), automated verification checks, and an offline DSP probe so anyone (with or without an AI coding assistant) can build their own Ableton VST3 plugins.
+Alongside the finished plugins I plan to sell, I'm open-sourcing the template behind them: **NO-Max**. *Ableton Live plugins you build with AI. No Max for Live needed.*
 
-Here is a simplified look at the zero-allocation audio-thread processing pattern we enforce across every plugin core:
+It's a free Rust/nih-plug template with three blank starting points: an audio effect, an instrument and a MIDI effect. It includes a `CLAUDE.md` guide that tells an AI coding assistant how the project is organised and what rules the audio thread must follow. One command, `cargo xtask check`, runs formatting, lints, tests, an offline probe and the build, and prints one OK/WARN/FAIL line per step:
 
-```rust
-/// Process a stereo buffer in-place without allocating on the audio thread.
-pub fn process_block(left: &mut [f32], right: &mut [f32], gain_linear: f32) {
-    debug_assert_eq!(left.len(), right.len());
-
-    for (l, r) in left.iter_mut().zip(right.iter_mut()) {
-        *l *= gain_linear;
-        *r *= gain_linear;
-    }
-}
+```text
+[ OK ] format
+[ OK ] clippy
+[ OK ] tests
+[ OK ] probe
+[ OK ] bundle
+[WARN] names: still the template; start a plugin with `cargo xtask rename "Name" --kind effect|instrument|midi`
+check: 5 OK, 1 WARN, 0 FAIL
 ```
 
-Keeping the DSP core completely separate from the VST3 wrapper means we can unit-test edge cases (like abrupt sample-rate changes, buffer splits, and parameter jumps) in milliseconds from the command line before ever opening a DAW.
+The audio code lives in its own `core` crate, separate from the VST3 wrapper. That means block-size changes, resets and parameter jumps can all be tested from the command line in seconds, before a DAW is ever opened. An AI can't hear, so the probe gives it numbers to work from (levels, pitch, latency, hanging notes), and a person listens and tries the plugin in Live.
+
+## How this is made: AI, openly
+
+I build these plugins with AI coding assistants. An AI writes much of the code, the tests and the tooling. I direct the design, decide what gets built, listen to the results and test every plugin in Ableton Live myself. The template's README says the same. NO-Max exists so you can work the same way: describe the plugin you want, and let your assistant build it inside guard rails that catch the usual audio-plugin mistakes.
 
 ## Interactive Dry / Wet A/B Preview
 
-Every upcoming plugin page and devlog will include a zero-dependency **Dry / Wet A/B player** so you can hear exact before-and-after captures right in your browser without clicking through YouTube ads.
+Plugin pages will include a **Dry / Wet A/B player**, so you can hear real before-and-after recordings in your browser.
 
 Until our first `.wav` / `.mp3` stems are recorded from Live, the player below runs a lightweight Web Audio API demo synth so you can test the synchronized DRY / WET switch immediately:
 
@@ -58,8 +60,8 @@ Until our first `.wav` / `.mp3` stems are recorded from Live, the player below r
 
 ## What's Coming Next
 
-- **NO-Max Public Template:** Publishing the clean Rust VST3 starter repo (blank effect, instrument, and MIDI plugin) on [GitHub](https://github.com/efficient-ape-creations).
+- **NO-Max Public Template:** The Rust VST3 starter repo (blank effect, instrument, and MIDI plugin) at [github.com/efficient-ape-creations/no-max](https://github.com/efficient-ape-creations/no-max).
 - **Audio to MIDI:** Wrapping up our first real-time utility plugin, complete with manual, license audit, and real audio demos.
-- **Storefront Launch:** Populating the [Gumroad store](https://efficientapecreations.gumroad.com/) and posting full DSP deep-dives right here on the devlog.
+- **Storefront Launch:** Opening a store for the finished plugins, and posting DSP deep-dives right here on the devlog.
 
-If you want to follow along or grab early releases when they drop, follow the Gumroad page or star the upcoming repos on GitHub.
+If you want to follow along, star the [NO-Max repo](https://github.com/efficient-ape-creations/no-max) on GitHub.

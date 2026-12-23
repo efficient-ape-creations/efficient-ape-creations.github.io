@@ -1,38 +1,68 @@
 ---
 title: "Audio to MIDI"
-tagline: "Real-time, low-latency monophonic audio-to-MIDI converter built natively in Rust for Ableton Live — no Max for Live required."
+tagline: "Play guitar into Ableton Live and drive any synth with it, live. A native VST3: no Max for Live needed."
 status: "coming-soon"
 price: "TBA"
 format: "VST3 (Windows 64-bit, AVX2)"
 gumroadUrl: "https://efficientapecreations.gumroad.com/"
 kofiUrl: "https://ko-fi.com/efficientapecreations"
 features:
-  - "Zero-allocation real-time pitch tracking engineered for live vocals, guitar, and bass"
-  - "Sample-accurate MIDI note-on, velocity estimation, and clean note-off gating"
-  - "Runs in every edition of Ableton Live 10.1+ including Intro and Lite"
-  - "Zero Max for Live overhead — compiled native Rust VST3 built on nih-plug"
-  - "GPLv3 license with complete buildable source code included in every download"
+  - "Mono mode: follows a single line in real time, with pitch bend"
+  - "Interval mode: up to two notes at once, picked out of arpeggios and double stops"
+  - "Every note carries a confidence value (MIDI CC 16) you can map to volume or filter"
+  - "Note starts in about 5 ms (A4) to 29 ms (low E) in Mono mode"
+  - "Runs in every edition of Ableton Live 10.1+, including Intro and Lite"
+  - "GPLv3, with the complete Rust source in every download"
 featured: true
 version: "v0.1.0-pre"
 category: "Audio → MIDI"
-latency: "Ultra-Low Latency"
+latency: "Mono: ~5–29 ms note start · Interval: ~43 ms"
 license: "GPLv3 (source included)"
 ---
 
 ## Overview
 
-**Audio to MIDI** listens to any monophonic audio track in Ableton Live and outputs live, playable MIDI notes directly into your synths, samplers, or external gear — without needing Ableton Live Suite or Max for Live.
+**Audio to MIDI** sits on the audio track your instrument comes in on and turns what you play into MIDI notes, live, so a synth on another track plays along with you. It doesn't need Live Suite or Max for Live.
 
-Instead of waiting for offline clip conversion, Audio to MIDI tracks pitch and onset energy in real time on the audio thread so you can hum a bassline, pluck a muted guitar riff, or double a vocal hook with a synth live in session view.
+It has been tested on guitar. It's meant for playing along and building accompaniment in real time, not for exact transcription.
 
-## Signal Path & Design Goals
+## Two modes
 
-- **Deterministic Audio Thread:** Zero heap allocations, zero locks, and bounded CPU usage per buffer across every Ableton buffer size.
-- **No Hanging Notes:** Automated stress-tested state resets and parameter automation handling so transport stops or rapid threshold moves never leave stuck MIDI notes.
-- **Clean Integration:** Drop it on an audio track, route MIDI From that track into any instrument track in Ableton Live, and dial in onset sensitivity and pitch hysteresis.
+- **Mono** follows a single melodic line quickly and sends pitch bend. Chords give unreliable notes in this mode.
+- **Interval** finds up to two notes at once in arpeggios and double stops. When it isn't sure, it makes a guess rather than skipping the note. Each note comes with a **confidence** (0–1), and a *Min confidence* setting filters out shaky guesses.
 
-## What's Included at Launch
+Before every note it sends **CC 16** carrying that confidence. In Live you can map it to a synth's volume or filter, so uncertain notes play softer.
 
-1. Ready-to-install 64-bit Windows `.vst3` bundle plus one-click installer script (`install.cmd`).
-2. Plain-English musician's manual (`README.txt`) with Ableton Live routing steps.
-3. Complete Rust source code, `LICENSE` (GPLv3), and `THIRD_PARTY.md` dependency audit.
+## Measured, not promised
+
+Tested at 48 kHz:
+
+- **Mono:** notes start about 5 ms after the pick for A4, 21 ms for A2 and 29 ms for low E. Lower notes take longer because a pitch needs two full cycles to measure. Notes end about 50 ms after the sound stops.
+- **Interval:** notes start about 43 ms after each pick. On synthetic plucked strings it found 94% of two-note intervals (3rds, 4ths, 5ths). It struggles with the two lowest guitar strings, and with octaves.
+
+## Tips that work
+
+- Put a **compressor before Audio to MIDI** so the guitar arrives strong and even. Detection is much steadier that way.
+- Try an **Arpeggiator** on the receiving MIDI track. Interval mode plus an arpeggiator makes a good accompaniment.
+- Set Live's buffer to 128 samples to keep the rest of the chain short.
+
+## Routing in Live
+
+1. Put **Audio to MIDI** on your guitar's audio track.
+2. Make a MIDI track with a synth on it.
+3. On the MIDI track, set **MIDI From** to the guitar track, and choose **Audio to MIDI** in the menu under it.
+4. Set the MIDI track's **Monitor** to **In**.
+
+## Settings
+
+Mode, Min confidence, Gate on/off, Clarity, Lowest/Highest note, Re-pick jump, Bend range, and Audio through (turn it off to hear only the synth).
+
+## What's included at launch
+
+1. The 64-bit Windows `.vst3` and an installer script.
+2. A plain-English manual with these routing steps.
+3. The complete Rust source code, `LICENSE` (GPLv3) and `THIRD_PARTY.md` (licences of every dependency).
+
+## Status
+
+It works in Live on guitar. The release bundle (manual, licence list, clean source copy) is still being put together. Low notes are its weakest area. It hasn't been tested on vocals or bass yet.

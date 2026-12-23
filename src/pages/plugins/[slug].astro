@@ -98,12 +98,12 @@ const useGumroadOverlay = !isComingSoon && isIndividualGumroadProduct(gumroadUrl
         {
           isComingSoon ? (
             <a
-              href={gumroadUrl}
+              href={SITE.storeOpen ? gumroadUrl : SITE.githubOrgUrl}
               target="_blank"
               rel="noopener noreferrer"
               class="inline-flex items-center justify-center gap-2 rounded-lg bg-amber-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-sm transition hover:bg-amber-400"
             >
-              <span>Follow on Gumroad for Launch</span>
+              <span>{SITE.storeOpen ? 'Follow on Gumroad for Launch' : 'Follow on GitHub for Launch'}</span>
               <span>↗</span>
             </a>
           ) : (
@@ -142,7 +142,8 @@ const useGumroadOverlay = !isComingSoon && isIndividualGumroadProduct(gumroadUrl
       </dl>
     </header>
 
-    <!-- Dry / Wet Interactive Audio A/B Demo -->
+    <!-- Dry / Wet A/B demo: only with real recordings of this plugin -->
+    {dryAudio && wetAudio && (
     <section class="mt-10" aria-labelledby="audio-demo-heading">
       <div class="mb-2 flex items-center justify-between">
         <h2 id="audio-demo-heading" class="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-400">
@@ -155,6 +156,7 @@ const useGumroadOverlay = !isComingSoon && isIndividualGumroadProduct(gumroadUrl
         title={`${title} · A/B Monitor`}
       />
     </section>
+    )}
 
     <!-- Features Checklist -->
     <section class="mt-10 rack-panel rounded-xl p-6 sm:p-7" aria-labelledby="features-heading">

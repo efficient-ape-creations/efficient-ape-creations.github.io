@@ -1,36 +1,43 @@
 ---
-title: "Scale Harmonizer"
-tagline: "Lightweight, low-latency scale-aware pitch harmonizer VST3 for thickening vocals, leads, and guitars inside any Ableton Live edition."
+title: "Harmonizer"
+tagline: "Sing into it; it harmonizes you. Up to four voices that keep your formants, or sung chords sent out as MIDI."
 status: "coming-soon"
 price: "TBA"
 format: "VST3 (Windows 64-bit, AVX2)"
 gumroadUrl: "https://efficientapecreations.gumroad.com/"
 kofiUrl: "https://ko-fi.com/efficientapecreations"
 features:
-  - "Scale-locked diatonic harmony intervals (3rds, 5ths, octaves, and custom offsets)"
-  - "Formant-conscious pitch shifting tuned for tight real-time monitoring"
-  - "Dry/Wet blend and stereo voice spread controls right on the main panel"
-  - "Works in Ableton Live 10.1+ including Intro and Lite — no Max for Live needed"
-  - "GPLv3 license with full Rust source code and third-party license audit included"
+  - "Shift mode: up to 4 harmony voices that keep your formants, so they still sound like you"
+  - "Follow mode: tunes your voice onto another track's pitch through the sidechain"
+  - "Synth mode: each sung note plays a chord, strum or arp as MIDI, in time with Live"
+  - "Key and scale settings, so harmonies stay in key"
+  - "Works in Ableton Live 10.1+, including Intro and Lite. No Max for Live needed"
+  - "GPLv3, with the complete Rust source in every download"
 featured: true
 version: "v0.1.0-pre"
 category: "Pitch / Harmony"
-latency: "Low-Latency DSP"
+latency: "29 ms (Live compensates)"
 license: "GPLv3 (source included)"
 ---
 
 ## Overview
 
-**Scale Harmonizer** is an upcoming native VST3 pitch-shifting effect designed to turn single-line recordings into tight, musical vocal stacks or twin-lead harmonies directly inside Ableton Live.
+**Harmonizer** goes on your vocal track and adds harmonies to whatever you sing. It's a native VST3 port of a SuperCollider/FluCoMa harmonizer, built on the **NO-Max** template.
 
-Built from the ground up in Rust using the **NO-Max** plugin architecture, Scale Harmonizer focuses on predictable latency, crisp parameter automation, and minimal CPU footprint so you can stack instances across vocal chains without freezing tracks.
+## Three modes
 
-## Planned Controls
+- **Shift** adds up to four copies of your voice, shifted by the intervals you tick. Your formants stay put, so the harmonies sound like you rather than a chipmunk.
+- **Follow** tunes your voice onto another track's pitch (an arp or a synth line, routed in through the sidechain), plus up to three intervals above it.
+- **Synth** turns each sung note into a chord sent out as MIDI. It can play the chord all at once, as a strum, or as an arpeggio that follows Live's tempo. Your voice passes through unchanged.
 
-- **Key & Scale Selector:** Lock harmony voices to major, minor, modal, or chromatic intervals.
-- **Voice Intervals & Panning:** Stack up to two independent harmony voices with per-voice level and stereo width.
-- **Smooth Dry / Wet Mix:** Equal-power blending with zero zipper noise under Live automation.
+## Controls
+
+Intervals (with Major, Minor, 5th+Oct and Oct presets), Key and Scale, Key snap, Shift in key, Harmony level, Mix, Input gain, Confidence, Synth style, Full voicing, Velocity, gates, and Pitch window. A **Panic** button sends all notes off.
+
+## Latency
+
+The device delays the track by 29 ms and tells Live, so playback stays in time. If you monitor through it while singing, set Live's buffer to 128 samples.
 
 ## Status
 
-Currently in internal DSP testing and Ableton Live validation. Follow the Gumroad store to be notified as soon as the tested release bundle and real dry/wet audio demos drop.
+The plugin is built and passes its automated tests. **It hasn't been tried in Ableton Live yet.** It goes on sale only after it has been tested in Live and real dry/wet recordings are up on this page.
