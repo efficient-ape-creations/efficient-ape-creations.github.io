@@ -3,7 +3,7 @@
 Static blog, technical devlog, and VST3 plugin storefront for **Efficient Ape Creations**, built with **Astro**, **TypeScript**, **Tailwind CSS**, and **MDX**.
 
 - **GitHub:** https://github.com/efficient-ape-creations
-- **Gumroad Store:** https://efficientapecreations.gumroad.com/
+- **Gumroad Store:** https://efficientape.gumroad.com/
 - **Ko-fi:** https://ko-fi.com/efficientapecreations
 
 ---
@@ -42,7 +42,7 @@ tagline: "One-sentence pitch explaining what it does in Ableton Live."
 status: "coming-soon" # Change to "available" when ready to sell
 price: "$15"
 format: "VST3 (Windows 64-bit, AVX2)"
-gumroadUrl: "https://efficientapecreations.gumroad.com/" # Swap to https://efficientapecreations.gumroad.com/l/<slug> for in-page overlay checkout
+gumroadUrl: "https://efficientape.gumroad.com/" # Swap to https://efficientape.gumroad.com/l/<slug> for in-page overlay checkout
 kofiUrl: "https://ko-fi.com/efficientapecreations"
 features:
   - "Low-latency native Rust DSP"
@@ -59,7 +59,7 @@ latency: "Zero Latency"
 Long-form overview, routing guide, and changelog in Markdown / MDX.
 ```
 
-- **Gumroad Overlay Checkout:** When `status` is `"available"` and `gumroadUrl` points to an individual product link (`https://efficientapecreations.gumroad.com/l/<product>`), the Buy button automatically opens Gumroad's in-page overlay checkout.
+- **Gumroad Overlay Checkout:** When `status` is `"available"` and `gumroadUrl` points to an individual product link (`https://efficientape.gumroad.com/l/<product>`), the Buy button automatically opens Gumroad's in-page overlay checkout.
 - **Audio A/B Demos:** Place aligned `.mp3` or `.wav` files in `public/audio/` and reference them with leading slashes (e.g. `dryAudio: "/audio/audio-to-midi-dry.mp3"`). If omitted, `AudioABPlayer` automatically renders an interactive Web Audio API preview tone.
 
 ### Adding a New MDX Devlog Post

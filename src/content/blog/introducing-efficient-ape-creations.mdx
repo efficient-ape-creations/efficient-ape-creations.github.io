@@ -22,12 +22,12 @@ Every plugin coming out of Efficient Ape Creations is built around four practica
 
 1. **Native Rust VST3 performance:** Built on `nih-plug` with strict real-time audio-thread rules — no heap allocations, no mutex locks, and deterministic behavior regardless of your buffer size.
 2. **Works across all Live 10.1+ editions:** Because these are standard 64-bit Windows VST3 plugins (targeting AVX2-capable CPUs from ~2013 onward), Intro and Lite users get the exact same experience as Suite users.
-3. **Measurable before shippable:** Before a plugin ever hits the store, its core DSP is verified offline with automated probe runs measuring levels, pitch accuracy, latency, tails, NaN resilience, and stuck-note prevention. Then a person tries it in Ableton Live. Nothing goes on sale until both have happened, and each product page says what has and hasn't been tested.
-4. **GPLv3 with full source included:** Every paid download ships with the compiled `.vst3`, a one-click installer, a musician-friendly manual, **and** the complete Rust source code that built it. You pay for a finished, tested build and updates — never for a black box.
+3. **Measurable before shippable:** Before a plugin ever hits the store, its core DSP is verified offline with automated probe runs measuring levels, pitch accuracy, latency, tails, NaN resilience, and stuck-note prevention. Then a person tries it in Ableton Live. Nothing is released until both have happened, and each product page says what has and hasn't been tested.
+4. **GPLv3 with full source included:** Every plugin download ships with the compiled `.vst3`, a one-click installer, a musician-friendly manual, **and** the complete Rust source code that built it. What you support is a finished, tested build and updates — never for a black box.
 
 ## Open-Source Foundation: NO-Max
 
-Alongside the finished plugins I plan to sell, I'm open-sourcing the template behind them: **NO-Max**. *Ableton Live plugins you build with AI. No Max for Live needed.*
+Alongside the finished plugins, I'm open-sourcing the template behind them: **NO-Max**. *Ableton Live plugins you build with AI. No Max for Live needed.*
 
 It's a free Rust/nih-plug template with three blank starting points: an audio effect, an instrument and a MIDI effect. It includes a `CLAUDE.md` guide that tells an AI coding assistant how the project is organised and what rules the audio thread must follow. One command, `cargo xtask check`, runs formatting, lints, tests, an offline probe and the build, and prints one OK/WARN/FAIL line per step:
 
@@ -58,10 +58,10 @@ Until our first `.wav` / `.mp3` stems are recorded from Live, the player below r
   caption="Interactive placeholder tone powered by Web Audio API. Real Ableton Live audio captures will drop in here as each plugin reaches release."
 />
 
-## What's Coming Next
+## What's Out and What's Next
 
-- **NO-Max Public Template:** The Rust VST3 starter repo (blank effect, instrument, and MIDI plugin) at [github.com/efficient-ape-creations/no-max](https://github.com/efficient-ape-creations/no-max).
-- **Audio to MIDI:** Wrapping up our first real-time utility plugin, complete with manual, license audit, and real audio demos.
-- **Storefront Launch:** Opening a store for the finished plugins, and posting DSP deep-dives right here on the devlog.
+- **NO-Max is out:** the free template, with blank effect, instrument and MIDI plugins, is on [GitHub](https://github.com/efficient-ape-creations/no-max) and [Gumroad](https://efficientape.gumroad.com/l/no-max).
+- **Audio to MIDI is out:** our first finished plugin is an early release, [pay what you want](/plugins/audio-to-midi). Real audio demos are still to come.
+- **Harmonizer is next:** it goes up once it has been tried properly in Live.
 
 If you want to follow along, star the [NO-Max repo](https://github.com/efficient-ape-creations/no-max) on GitHub.
