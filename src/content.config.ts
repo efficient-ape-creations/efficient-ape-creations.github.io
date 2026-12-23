@@ -8,7 +8,7 @@ const plugins = defineCollection({
   schema: z.object({
     title: z.string(),
     tagline: z.string(),
-    status: z.enum(['available', 'coming-soon']),
+    status: z.enum(['available', 'beta', 'coming-soon']),
     price: z.string(),
     format: z.string(),
     gumroadUrl: z.url().default(SITE.gumroadStoreUrl),

@@ -62,7 +62,7 @@ const useGumroadOverlay = !isComingSoon && isIndividualGumroadProduct(gumroadUrl
             ) : (
               <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-emerald-300">
                 <span class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
-                Available Now
+                {status === 'beta' ? 'Public Beta' : 'Available Now'}
               </span>
             )
           }
