@@ -1,33 +1,30 @@
 ---
-title: "Why I'm Building Lightweight Native VST3 Tools for Ableton Live (No Max for Live Required)"
+title: "Making small VST3 plugins for Ableton Live"
 pubDate: 2026-12-20
-description: "Introducing Efficient Ape Creations, our open-source NO-Max template for building Rust VST3 plugins with AI, and why native plugins matter for musicians on Ableton Live Intro, Lite, and Standard."
+description: "A hobby project: a guitar-to-MIDI plugin in beta, the Rust template I build from, and how much of it is written by AI."
 tags: ["devlog", "vst3", "rust", "ableton-live", "dsp"]
 draft: false
 ---
 
-Most custom utility devices built for Ableton Live share one major catch: they are **Max for Live** devices.
+This is a hobby project. I make small audio plugins for Ableton Live, and this is where I'll write down how they work and what goes wrong.
 
-Max for Live is a fantastic environment, but it requires Ableton Live Suite (or paying extra for the Max for Live add-on in Standard). If you produce on **Ableton Live Intro** or **Live Lite** — or if you simply want a tiny, rock-solid plugin that loads instantly without spinning up the Max runtime — those custom tools are out of reach.
+Most homemade Live devices are Max for Live devices. That's a good way to make them, but you need Live Suite, or Standard plus the add-on, to run them. Live has loaded VST3 plugins in every edition since 10.1, including Intro and Lite, so I build VST3s instead.
 
-Yet **every edition of Ableton Live since 10.1 — including Intro and Lite — loads standard VST3 plugins.**
+So far there are two things here: one plugin in beta, and the template I start plugins from.
 
-That is why I started **Efficient Ape Creations**.
+## Audio to MIDI
 
-## The Philosophy: Lean Native DSP, Transparent Source
+[Audio to MIDI](/plugins/audio-to-midi) goes on a guitar track and sends out MIDI notes as you play, so you can drive a synth from a guitar. One mode follows a single line. The other picks out up to two notes at once.
 
-Every plugin coming out of Efficient Ape Creations is built around four practical rules:
+It works, with limits. In single-line mode, a note starts about 5 ms after the pick for A4, but about 29 ms for low E, because the detector needs two full cycles of the wave to measure a pitch. The two-note mode takes about 43 ms, and it struggles with octaves and the two lowest strings. I've only tested it on guitar, not on bass or vocals.
 
-1. **Native Rust VST3 performance:** Built on `nih-plug` with strict real-time audio-thread rules — no heap allocations, no mutex locks, and deterministic behavior regardless of your buffer size.
-2. **Works across all Live 10.1+ editions:** Because these are standard 64-bit Windows VST3 plugins (targeting AVX2-capable CPUs from ~2013 onward), Intro and Lite users get the exact same experience as Suite users.
-3. **Measurable before shippable:** Before a plugin ever hits the store, its core DSP is verified offline with automated probe runs measuring levels, pitch accuracy, latency, tails, NaN resilience, and stuck-note prevention. Then a person tries it in Ableton Live. Nothing is released until both have happened, and each product page says what has and hasn't been tested.
-4. **GPLv3 with full source included:** Every plugin download ships with the compiled `.vst3`, a one-click installer, a musician-friendly manual, **and** the complete Rust source code that built it. If you pay, you're supporting a ready-to-install, tested build and its updates, never a black box. Plugins that still have rough edges are labelled as betas.
+It's pay what you want, and you can enter 0.
 
-## Open-Source Foundation: NO-Max
+## The template
 
-Alongside the plugins, I'm open-sourcing the template behind them: **NO-Max**. *Ableton Live plugins you build with AI. No Max for Live needed.*
+[NO-Max](https://github.com/efficient-ape-creations/no-max) is a blank plugin project. There are plenty of those around, and this one is mostly plumbing: an empty audio effect, instrument and MIDI effect in Rust, built on `nih-plug`.
 
-It's a free Rust/nih-plug template with three blank starting points: an audio effect, an instrument and a MIDI effect. It includes a `CLAUDE.md` guide that tells an AI coding assistant how the project is organised and what rules the audio thread must follow. One command, `cargo xtask check`, runs formatting, lints, tests, an offline probe and the build, and prints one OK/WARN/FAIL line per step:
+The part I find useful is the testing. The audio code sits in its own crate, separate from the VST3 wrapper, so it can run from the command line without opening Live. `cargo xtask check` runs the formatter, lints, tests and build, plus a probe that pushes signals through the plugin and measures what comes out: levels, pitch, latency and stuck notes. The tests also check that the output stays the same when the block size changes.
 
 ```text
 [ OK ] format
@@ -39,16 +36,20 @@ It's a free Rust/nih-plug template with three blank starting points: an audio ef
 check: 5 OK, 1 WARN, 0 FAIL
 ```
 
-The audio code lives in its own `core` crate, separate from the VST3 wrapper. That means block-size changes, resets and parameter jumps can all be tested from the command line in seconds, before a DAW is ever opened. An AI can't hear, so the probe gives it numbers to work from (levels, pitch, latency, hanging notes), and a person listens and tries the plugin in Live.
+That catches a lot of dull mistakes. It doesn't tell you whether a plugin sounds good or is nice to play.
 
-## How this is made: AI, openly
+## AI writes much of the code
 
-I build these plugins with AI coding assistants. An AI writes much of the code, the tests and the tooling. I direct the design, decide what gets built, listen to the results and test every plugin in Ableton Live myself. The template's README says the same. NO-Max exists so you can work the same way: describe the plugin you want, and let your assistant build it inside guard rails that catch the usual audio-plugin mistakes.
+I use AI coding assistants, and they write much of the code, tests and tooling. I decide what to build, listen to the results, and try each plugin in Live before I put it up.
 
-## What's Out and What's Next
+That's also why the probe exists. An AI can't hear the output, so it needs numbers to work from. The template includes a `CLAUDE.md` file with the project layout and the rules for the audio thread, such as no allocating and no locking. If you don't use an assistant, it works as ordinary documentation.
 
-- **NO-Max is out:** the free template, with blank effect, instrument and MIDI plugins, is on [GitHub](https://github.com/efficient-ape-creations/no-max), [Gumroad](https://efficientape.gumroad.com/l/no-max) and [Ko-fi](https://ko-fi.com/s/41a556af73).
-- **Audio to MIDI is in beta:** our first plugin works, but isn't finished yet. It's [pay what you want](/plugins/audio-to-midi). Real audio demos are still to come.
-- **Next for Audio to MIDI:** a clearer plugin window, then key and scale snap.
+## Before you download anything
 
-If you want to follow along, star the [NO-Max repo](https://github.com/efficient-ape-creations/no-max) on GitHub.
+- The plugins are Windows only, 64-bit, and need a CPU with AVX2 (roughly 2013 or newer).
+- Everything is GPLv3, and the source comes with each download.
+- There are no audio demos yet. I still need to record some.
+
+Next for Audio to MIDI is a clearer window, then snapping notes to a key and scale.
+
+If you try either one and something breaks, [open an issue on GitHub](https://github.com/efficient-ape-creations/no-max/issues).
