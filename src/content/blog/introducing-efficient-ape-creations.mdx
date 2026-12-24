@@ -24,7 +24,7 @@ It's pay what you want, and you can enter 0.
 
 [NO-Max](https://github.com/efficient-ape-creations/no-max) is a blank plugin project. There are plenty of those around, and this one is mostly plumbing: an empty audio effect, instrument and MIDI effect in Rust, built on `nih-plug`.
 
-The part I find useful is the testing. The audio code sits in its own crate, separate from the VST3 wrapper, so it can run from the command line without opening Live. `cargo xtask check` runs the formatter, lints, tests and build, plus a probe that pushes signals through the plugin and measures what comes out: levels, pitch, latency and stuck notes. The tests also check that the output stays the same when the block size changes.
+The part I find useful is the testing. The audio code sits in its own crate, separate from the VST3 wrapper, so it can run from the command line without opening Live. `cargo xtask check` runs the formatter, lints, tests and build. It also runs what I call the probe, [a small command-line program](https://github.com/efficient-ape-creations/no-max/blob/main/core/src/bin/probe.rs) in the NO-Max repo. The probe pushes test signals through the plugin's audio code and prints measurements of what comes out, such as levels, pitch, latency and stuck notes. The tests also check that the output stays the same when the block size changes.
 
 ```text
 [ OK ] format
@@ -42,7 +42,7 @@ That catches a lot of dull mistakes. It doesn't tell you whether a plugin sounds
 
 I use AI coding assistants, and they write much of the code, tests and tooling. I decide what to build, listen to the results, and try each plugin in Live before I put it up.
 
-That's also why the probe exists. An AI can't hear the output, so it needs numbers to work from. The template includes a `CLAUDE.md` file with the project layout and the rules for the audio thread, such as no allocating and no locking. If you don't use an assistant, it works as ordinary documentation.
+That's also why the template has the probe. An AI can't hear the output, so it needs numbers to work from. The NO-Max repo also has a [`CLAUDE.md`](https://github.com/efficient-ape-creations/no-max/blob/main/CLAUDE.md) file with the project layout and the rules for the audio thread, such as no allocating and no locking. If you don't use an assistant, it works as ordinary documentation.
 
 ## Before you download anything
 
