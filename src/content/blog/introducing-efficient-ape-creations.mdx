@@ -6,8 +6,6 @@ tags: ["devlog", "vst3", "rust", "ableton-live", "dsp"]
 draft: false
 ---
 
-import AudioABPlayer from '../../components/AudioABPlayer.astro';
-
 Most custom utility devices built for Ableton Live share one major catch: they are **Max for Live** devices.
 
 Max for Live is a fantastic environment, but it requires Ableton Live Suite (or paying extra for the Max for Live add-on in Standard). If you produce on **Ableton Live Intro** or **Live Lite** — or if you simply want a tiny, rock-solid plugin that loads instantly without spinning up the Max runtime — those custom tools are out of reach.
@@ -23,11 +21,11 @@ Every plugin coming out of Efficient Ape Creations is built around four practica
 1. **Native Rust VST3 performance:** Built on `nih-plug` with strict real-time audio-thread rules — no heap allocations, no mutex locks, and deterministic behavior regardless of your buffer size.
 2. **Works across all Live 10.1+ editions:** Because these are standard 64-bit Windows VST3 plugins (targeting AVX2-capable CPUs from ~2013 onward), Intro and Lite users get the exact same experience as Suite users.
 3. **Measurable before shippable:** Before a plugin ever hits the store, its core DSP is verified offline with automated probe runs measuring levels, pitch accuracy, latency, tails, NaN resilience, and stuck-note prevention. Then a person tries it in Ableton Live. Nothing is released until both have happened, and each product page says what has and hasn't been tested.
-4. **GPLv3 with full source included:** Every plugin download ships with the compiled `.vst3`, a one-click installer, a musician-friendly manual, **and** the complete Rust source code that built it. What you support is a finished, tested build and updates — never for a black box.
+4. **GPLv3 with full source included:** Every plugin download ships with the compiled `.vst3`, a one-click installer, a musician-friendly manual, **and** the complete Rust source code that built it. If you pay, you're supporting a ready-to-install, tested build and its updates, never a black box. Plugins that still have rough edges are labelled as betas.
 
 ## Open-Source Foundation: NO-Max
 
-Alongside the finished plugins, I'm open-sourcing the template behind them: **NO-Max**. *Ableton Live plugins you build with AI. No Max for Live needed.*
+Alongside the plugins, I'm open-sourcing the template behind them: **NO-Max**. *Ableton Live plugins you build with AI. No Max for Live needed.*
 
 It's a free Rust/nih-plug template with three blank starting points: an audio effect, an instrument and a MIDI effect. It includes a `CLAUDE.md` guide that tells an AI coding assistant how the project is organised and what rules the audio thread must follow. One command, `cargo xtask check`, runs formatting, lints, tests, an offline probe and the build, and prints one OK/WARN/FAIL line per step:
 
@@ -46,17 +44,6 @@ The audio code lives in its own `core` crate, separate from the VST3 wrapper. Th
 ## How this is made: AI, openly
 
 I build these plugins with AI coding assistants. An AI writes much of the code, the tests and the tooling. I direct the design, decide what gets built, listen to the results and test every plugin in Ableton Live myself. The template's README says the same. NO-Max exists so you can work the same way: describe the plugin you want, and let your assistant build it inside guard rails that catch the usual audio-plugin mistakes.
-
-## Interactive Dry / Wet A/B Preview
-
-Plugin pages will include a **Dry / Wet A/B player**, so you can hear real before-and-after recordings in your browser.
-
-Until our first `.wav` / `.mp3` stems are recorded from Live, the player below runs a lightweight Web Audio API demo synth so you can test the synchronized DRY / WET switch immediately:
-
-<AudioABPlayer
-  title="Browser DSP Preview · Dry vs. Wet Switch"
-  caption="Interactive placeholder tone powered by Web Audio API. Real Ableton Live audio captures will drop in here as each plugin reaches release."
-/>
 
 ## What's Out and What's Next
 
