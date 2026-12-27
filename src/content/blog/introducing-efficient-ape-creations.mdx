@@ -24,7 +24,9 @@ It's pay what you want, and you can enter 0.
 
 [NO-Max](https://github.com/efficient-ape-creations/no-max) is a blank plugin project. There are plenty of those around, and this one is mostly plumbing: an empty audio effect, instrument and MIDI effect in Rust, built on `nih-plug`.
 
-The part I find useful is the testing. The audio code sits in its own crate, separate from the VST3 wrapper, so it can run from the command line without opening Live. `cargo xtask check` runs the formatter, lints, tests and build. It also runs what I call the probe, [a small command-line program](https://github.com/efficient-ape-creations/no-max/blob/main/core/src/bin/probe.rs) in the NO-Max repo. The probe pushes test signals through the plugin's audio code and prints measurements of what comes out, such as levels, pitch, latency and stuck notes. The tests also check that the output stays the same when the block size changes.
+The part I find useful is that my AI can test the plugin's audio code without opening Live. The template has [a probe](https://github.com/efficient-ape-creations/no-max/blob/main/core/src/bin/probe.rs), a small command-line program that an AI can use to directly measure what the code puts out: levels, pitch, latency and stuck notes. It works because the audio code is kept separate from the VST3 wrapper, so it can run on its own. You can run the probe yourself, too. The probe is only for development; it isn't part of the plugin you load in Live.
+
+`cargo xtask check` runs the probe along with the formatter, lints, tests and build. The tests also check that the output stays the same when the block size changes.
 
 ```text
 [ OK ] format
