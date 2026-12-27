@@ -1,50 +1,54 @@
 ---
 title: "Audio to MIDI"
-tagline: "Play guitar into Ableton Live and drive any synth with it, live. A native VST3: no Max for Live needed."
+tagline: "Play guitar into Ableton Live and drive any synth with it, live. Single notes and chords. No Max for Live needed."
 status: "beta"
 price: "Pay what you want"
 format: "VST3 (Windows 64-bit, AVX2)"
 gumroadUrl: "https://efficientape.gumroad.com/l/audio-to-midi"
 kofiUrl: "https://ko-fi.com/efficientapecreations"
 features:
-  - "Mono mode: follows a single line in real time, with pitch bend"
-  - "Interval mode: up to two notes at once, picked out of arpeggios and double stops"
+  - "Single notes, followed quickly and with pitch bend"
+  - "Chords of up to six notes, read by a small neural network inside the plugin"
+  - "No modes to switch: it handles both as you play"
   - "Every note carries a confidence value (MIDI CC 16) you can map to volume or filter"
-  - "Note starts in about 5 ms (A4) to 29 ms (low E) in Mono mode"
   - "Runs in every edition of Ableton Live 10.1+, including Intro and Lite"
-  - "GPLv3, with the complete Rust source in every download"
+  - "GPLv3, with the complete source, the trained network and its training code in every download"
 featured: true
-version: "v0.2.0 beta"
+version: "v0.5.1 beta"
 category: "Audio → MIDI"
-latency: "Mono: ~5–29 ms note start · Interval: ~43 ms"
+latency: "Typically ~16 ms picked notes · ~50 ms chord notes"
 license: "GPLv3 (source included)"
 ---
 
 ## Overview
 
-**Audio to MIDI** sits on the audio track your instrument comes in on and turns what you play into MIDI notes, live, so a synth on another track plays along with you. It doesn't need Live Suite or Max for Live.
+**Audio to MIDI** sits on the audio track your guitar comes in on and turns what you play into MIDI notes, live, so a synth on another track plays along with you. It doesn't need Live Suite or Max for Live.
 
-It has been tested on guitar. It's meant for playing along and building accompaniment in real time, not for exact transcription.
-
-## Two modes
-
-- **Mono** follows a single melodic line quickly and sends pitch bend. Chords give unreliable notes in this mode.
-- **Interval** finds up to two notes at once in arpeggios and double stops. When it isn't sure, it makes a guess rather than skipping the note. Each note comes with a **confidence** (0–1), and a *Minimum confidence* setting filters out shaky guesses.
-
-Before every note it sends **CC 16** carrying that confidence. In Live you can map it to a synth's volume or filter, so uncertain notes play softer.
+Play a single line and it follows quickly, with pitch bend. Play a chord and it sends up to six notes, each as soon as it's recognised. It's meant for playing along in real time, not for exact transcription.
 
 ## Measured, not promised
 
-Tested at 48 kHz:
+These are from one 79-second guitar recording with 124 notes, played on one guitar. The settings were chosen on the same recording, so expect your results to differ.
 
-- **Mono:** notes start about 5 ms after the pick for A4, 21 ms for A2 and 29 ms for low E. Lower notes take longer because a pitch needs two full cycles to measure. Notes end about 50 ms after the sound stops.
-- **Interval:** notes start about 43 ms after each pick. On synthetic plucked strings it found 94% of two-note intervals (3rds, 4ths, 5ths). It struggles with the two lowest guitar strings, and with octaves.
+| | At 75% Sensitivity (the default) |
+|---|---|
+| Notes found | about 120 of 124 |
+| Chord notes found | about 24 of 28 |
+| Wrong notes added | about 53 |
+| Typical delay, picked single notes | 16 ms |
+| Typical delay, fast runs | 42 ms |
+| Typical delay, chord notes | 50 ms |
+
+Many of the wrong notes are soft ones in the quiet between phrases. At 50% Sensitivity there were about 20, with nearly the same notes found. Live's own audio buffer adds to these delays.
+
+It uses about 7% of one CPU core on my computer.
 
 ## Tips that work
 
-- Put a **compressor before Audio to MIDI** so the guitar arrives strong and even. Detection is much steadier that way.
-- Try an **Arpeggiator** on the receiving MIDI track. Interval mode plus an arpeggiator makes a good accompaniment.
-- Set Live's buffer to 128 samples to keep the rest of the chain short.
+- Use a synth patch with **plenty of voices** (8 or more). With too few, or a long release, chords lose notes and sound random.
+- Stray notes? Turn **Sensitivity** down. Soft playing not picked up? Turn it up.
+- For the quickest response, set Live's buffer to **128 samples**, use your audio interface's ASIO driver, and pick a patch with a fast attack.
+- Before every note it sends **CC 16** with how sure it is. Map that to a synth's volume or filter, and uncertain notes play softer.
 
 ## Routing in Live
 
@@ -55,16 +59,18 @@ Tested at 48 kHz:
 
 ## Settings
 
-The main window has the mode switch, Sensitivity, Minimum confidence, Bend range, and Hear input (turn it off to hear only the synth). The finer detection settings are under Advanced.
+The main window has Sensitivity, Bend range, and Hear input (turn it off to hear only the synth). The finer detection settings are under Advanced.
 
 ## What's included
 
 1. The 64-bit Windows `.vst3` and an installer script.
 2. A plain-English manual with these routing steps.
-3. The complete Rust source code, `LICENSE` (GPLv3) and `THIRD_PARTY.md` (licences of every dependency).
+3. The complete Rust source code, the trained network and the code that trained it, `LICENSE` (GPLv3) and `THIRD_PARTY.md` (licences of every dependency).
 
 ## Status
 
-Version 0.2.0 is a **beta**, with a new, clearer plugin window. It works in Live on guitar, but it isn't finished: key and scale snap is planned. Low notes are its weakest area, and it hasn't been tested on vocals or bass yet.
+Version 0.5.1 is a **beta**. It works in Live on guitar, but it can miss a chord note or add a wrong one. It has only been tested on one guitar, not on bass or vocals.
+
+**Updating from 0.2.0:** the Mono and Interval modes and Minimum confidence are gone. Saved sets that used them now use the new detection.
 
 **Pay what you want:** $5 is suggested, but you can enter 0 and download it free, on [Gumroad](https://efficientape.gumroad.com/l/audio-to-midi) or [Ko-fi](https://ko-fi.com/s/d8652304d6).

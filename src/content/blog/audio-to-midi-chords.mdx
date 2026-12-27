@@ -1,0 +1,46 @@
+---
+title: "Audio to MIDI can read chords now"
+pubDate: 2026-12-27
+description: "Version 0.5.1 swaps the old two-note mode for a small neural network trained on artificial guitar sounds. What got better, and what still goes wrong."
+tags: ["devlog", "vst3", "audio-to-midi", "machine-learning", "ableton-live"]
+draft: false
+---
+
+The first versions of [Audio to MIDI](/plugins/audio-to-midi) weren't good enough. They missed quick changes, couldn't read chords, and felt late. Version 0.5.1 is a big step up: it follows single notes and reads chords of up to six notes, with no modes to switch between.
+
+## What changed
+
+The old version looked for notes with hand-written rules, and gave up after two notes at once. The new one uses two detectors together. A fast pitch tracker plays single notes, with pitch bend. A small neural network listens for everything that sounds together.
+
+The network runs inside the plugin. It's tiny by today's standards, at about 42,000 numbers. It was trained in 25 minutes on nothing but artificial plucked strings, mixed by a script into chords, lines and fast runs. No recordings of real guitars went into the training.
+
+## Did it work?
+
+I recorded a 79-second test take, and my AI assistant listed its 124 notes from spectrograms. Then we ran the old and new versions on it:
+
+| | 0.2.0 Mono | 0.2.0 Interval | 0.5.1 |
+|---|---|---|---|
+| Notes found, of 124 | 84 | 65 | about 120 |
+| Chord notes found, of 28 | 1 | 6 | about 24 |
+| Wrong notes added | 10 | 39 | about 53 |
+
+The wrong notes need explaining. The new version starts at 75% Sensitivity because that felt best to play, but it lets in more stray notes, many of them soft and in the gaps between phrases. At 50% there were about 20, with nearly the same notes found. If stray notes bother you, turn it down.
+
+A picked note typically comes out about 16 ms after the pick, and a chord note after about 50 ms. The low strings come last, because one cycle of low E takes 12 ms and the plugin needs to hear a couple of them.
+
+This is one guitar and one recording, and the settings were chosen on it. Yours will be different.
+
+## A mistake worth sharing
+
+When I first tried it, strummed chords sounded like a random pick of their notes. I blamed the plugin. It was my synth: the patch didn't have enough voices, so it kept dropping notes. If your chords sound random, try a patch with 8 or more voices first.
+
+## Getting it
+
+It's still a beta, Windows only, and pay what you want. You can enter 0. The download includes the source, the trained network and the code that trained it, all GPLv3.
+
+- [Gumroad](https://efficientape.gumroad.com/l/audio-to-midi)
+- [Ko-fi](https://ko-fi.com/s/d8652304d6)
+
+If you used 0.2.0, the Mono and Interval modes are gone, and saved sets that used them now use the new detection.
+
+I'd like to hear how it does on other guitars. If something breaks, [open an issue on GitHub](https://github.com/efficient-ape-creations/no-max/issues).

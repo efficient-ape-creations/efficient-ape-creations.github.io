@@ -14,6 +14,8 @@ So far there are two things here: one plugin in beta, and the template I start p
 
 ## Audio to MIDI
 
+*Update, December 27: this describes the first versions. The plugin [reads chords now](/blog/audio-to-midi-chords), and the two modes are gone.*
+
 [Audio to MIDI](/plugins/audio-to-midi) goes on a guitar track and sends out MIDI notes as you play, so you can drive a synth from a guitar. One mode follows a single line. The other picks out up to two notes at once.
 
 It works, with limits. In single-line mode, a note starts about 5 ms after the pick for A4, but about 29 ms for low E, because the detector needs two full cycles of the wave to measure a pitch. The two-note mode takes about 43 ms, and it struggles with octaves and the two lowest strings. I've only tested it on guitar, not on bass or vocals.
